@@ -1,0 +1,320 @@
+{
+  "name": "zovo-maven-gradle-viewer",
+  "displayName": "Maven & Gradle Build Auditor",
+  "description": "Inspect pom.xml, build.gradle, build.gradle.kts and libs.versions.toml offline in VS Code: dependency, plugin, repository and module explorer, Java version and scope matrix, and static findings without running Maven, Gradle or the network.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/maven-gradle-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/maven-gradle-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/maven-gradle-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "maven",
+    "gradle",
+    "pom.xml",
+    "build.gradle",
+    "libs.versions.toml",
+    "java",
+    "dependencies",
+    "audit"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-mvnview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-mvnview.viewer",
+        "displayName": "Maven & Gradle Build Auditor",
+        "selector": [
+          {
+            "filenamePattern": "pom.xml"
+          },
+          {
+            "filenamePattern": "build.gradle"
+          },
+          {
+            "filenamePattern": "build.gradle.kts"
+          },
+          {
+            "filenamePattern": "libs.versions.toml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoMvnview.openWith",
+        "title": "Open in Maven & Gradle Build Auditor",
+        "category": "Maven & Gradle Build Auditor",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoMvnview.openSample",
+        "title": "Open the Sample pom.xml File",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.auditBuild",
+        "title": "Audit build dependencies and repos (Pro, 1 free try)",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.diffBuilds",
+        "title": "Compare two build files (Pro, 1 free try)",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.exportDepCsv",
+        "title": "Export dependency inventory (Pro, 1 free try)",
+        "category": "Maven & Gradle Build Auditor"
+      },
+      {
+        "command": "zovoMvnview.zovoPro.auditBuild",
+        "title": "Zovo Pro: Audit build dependencies and repos"
+      },
+      {
+        "command": "zovoMvnview.zovoPro.diffBuilds",
+        "title": "Zovo Pro: Compare two build files"
+      },
+      {
+        "command": "zovoMvnview.zovoPro.exportDepCsv",
+        "title": "Zovo Pro: Export dependency inventory"
+      },
+      {
+        "command": "zovoMvnview.zovoTitle.auditBuild",
+        "title": "Zovo Pro: Audit build dependencies and repos"
+      },
+      {
+        "command": "zovoMvnview.zovoTitle.diffBuilds",
+        "title": "Zovo Pro: Compare two build files"
+      },
+      {
+        "command": "zovoMvnview.zovoTitle.exportDepCsv",
+        "title": "Zovo Pro: Export dependency inventory"
+      },
+      {
+        "command": "zovoMvnview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMvnview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMvnview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMvnview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMvnview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMvnview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMvnview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoMvnview.zovoTitle.auditBuild",
+          "when": "activeCustomEditorId == 'zovo-mvnview.viewer' && config.zovoMvnview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoMvnview.zovoTitle.diffBuilds",
+          "when": "activeCustomEditorId == 'zovo-mvnview.viewer' && config.zovoMvnview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoMvnview.zovoTitle.exportDepCsv",
+          "when": "activeCustomEditorId == 'zovo-mvnview.viewer' && config.zovoMvnview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoMvnview.openWith",
+          "when": "resourceFilename =~ /^(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoMvnview.zovoPro.auditBuild",
+          "when": "resourceFilename =~ /^(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)$/i && !explorerResourceIsFolder && config.zovoMvnview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoMvnview.zovoPro.diffBuilds",
+          "when": "resourceFilename =~ /^(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)$/i && !explorerResourceIsFolder && config.zovoMvnview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoMvnview.zovoPro.exportDepCsv",
+          "when": "resourceFilename =~ /^(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)$/i && !explorerResourceIsFolder && config.zovoMvnview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoMvnview.auditBuild",
+          "when": "config.zovoMvnview.showProTools"
+        },
+        {
+          "command": "zovoMvnview.diffBuilds",
+          "when": "config.zovoMvnview.showProTools"
+        },
+        {
+          "command": "zovoMvnview.exportDepCsv",
+          "when": "config.zovoMvnview.showProTools"
+        },
+        {
+          "command": "zovoMvnview.zovoPro.auditBuild",
+          "when": "false"
+        },
+        {
+          "command": "zovoMvnview.zovoPro.diffBuilds",
+          "when": "false"
+        },
+        {
+          "command": "zovoMvnview.zovoPro.exportDepCsv",
+          "when": "false"
+        },
+        {
+          "command": "zovoMvnview.zovoTitle.auditBuild",
+          "when": "false"
+        },
+        {
+          "command": "zovoMvnview.zovoTitle.diffBuilds",
+          "when": "false"
+        },
+        {
+          "command": "zovoMvnview.zovoTitle.exportDepCsv",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Maven & Gradle Build Auditor",
+      "properties": {
+        "zovoMvnview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Maven & Gradle Build Auditor."
+        },
+        "zovoMvnview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Build entries shown on one page."
+        },
+        "zovoMvnview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (build audit, build diff and dependency inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoMvnview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 build files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoMvnview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.mvnview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoMvnview.start",
+        "title": "Get started with Maven & Gradle Build Auditor",
+        "description": "Inspect pom.xml, build.gradle, build.gradle.kts and libs.versions.toml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Maven or Gradle build file",
+            "description": "Click any pom.xml, build.gradle, build.gradle.kts or libs.versions.toml file in the Explorer, or run Open in Maven & Gradle Build Auditor.\n[Open the sample pom.xml file](command:zovoMvnview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A pom.xml file open in the auditor showing dependencies, plugins, repositories, modules, Java version and scope matrix, and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoMvnview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
